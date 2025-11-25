@@ -17,12 +17,12 @@ function Courses() {
   const [sortKey, setSortKey] = useState("cname");
   const [search, setSearch] = useState("");
 
-  // Create Course modal
+  //create Course modal
   const [addOpen, setAddOpen] = useState(false);
   const [newCname, setNewCname] = useState("");
   const [newTitle, setNewTitle] = useState("");
 
-  // Add Section modal
+  //add Section modal
   const [sectionDialogOpen, setSectionDialogOpen] = useState(false);
   const [sectionCourseId, setSectionCourseId] = useState(null);
   const [newSectionCode, setNewSectionCode] = useState("");
@@ -38,7 +38,7 @@ function Courses() {
     setCourses(res.data);
   };
 
-  // Load sections + enrolled students for a course
+  //load sections + enrolled students for a course
   const loadSectionsForCourse = async (courseId) => {
     const secRes = await api.get(`/sections/course/${courseId}`);
     const sectionData = [];
@@ -76,13 +76,13 @@ function Courses() {
       return a[sortKey].localeCompare(b[sortKey]);
     });
 
-  // Update a student's grade
+  //update a student's grade
   const updateGrade = async (gradeId, newGrade, courseId) => {
     await api.put(`/grades/${gradeId}`, { grade: newGrade });
     await loadSectionsForCourse(courseId);
   };
 
-  // Create new course
+  //create new course
   const addCourse = async () => {
     if (!newCname.trim() || !newTitle.trim()) {
       alert("Course code and title cannot be empty.");
@@ -95,17 +95,14 @@ function Courses() {
         title: newTitle,
       });
 
-      // Reset form + close modal
       setNewCname("");
       setNewTitle("");
       setAddOpen(false);
-
-      // Refresh list
       loadCourses();
 
     } catch (err) {
       if (err.response && err.response.status === 400) {
-        // ALERT when course already exists
+
         alert(err.response.data.error || "Course already exists!");
       } else {
         alert("Unexpected error creating course.");
@@ -113,15 +110,13 @@ function Courses() {
     }
   };
 
-  // ----- Add Section helpers -----
-
   const loadTeachers = async () => {
     const res = await api.get("/teachers");
     setTeachers(res.data);
   };
 
   const openAddSectionDialog = async (courseId, e) => {
-    e.stopPropagation(); // don’t toggle accordion
+    e.stopPropagation();
     setSectionCourseId(courseId);
     setNewSectionCode("");
     setChosenTeacher("");
@@ -138,7 +133,6 @@ function Courses() {
       section_code: newSectionCode,
     });
 
-    // Refresh sections for this course
     await loadSectionsForCourse(sectionCourseId);
 
     setNewSectionCode("");
@@ -148,7 +142,6 @@ function Courses() {
 
   return (
     <div className="p-6 space-y-4">
-      {/* Header + Create Course Button */}
       <div className="flex justify-between items-center">
         <h1 className="text-3xl font-bold mb-2">Courses</h1>
 
@@ -183,7 +176,6 @@ function Courses() {
         </Dialog>
       </div>
 
-      {/* ADD SECTION DIALOG (GLOBAL) */}
       <Dialog open={sectionDialogOpen} onOpenChange={setSectionDialogOpen}>
         <DialogContent>
           <DialogHeader>
@@ -218,7 +210,6 @@ function Courses() {
         </DialogContent>
       </Dialog>
 
-      {/* COURSE LIST */}
       <ul className="space-y-4">
         {filteredCourses.map((c) => (
           <li
@@ -234,7 +225,6 @@ function Courses() {
 
             {expanded === c.id && (
               <div className="ml-4 mt-3 space-y-4">
-                {/* Add Section button for this course */}
                 <Button
                   size="sm"
                   onClick={(e) => openAddSectionDialog(c.id, e)}
@@ -256,7 +246,7 @@ function Courses() {
                         <div
                           key={s.grade_id}
                           className="flex items-center gap-4"
-                          onClick={(e) => e.stopPropagation()}  // prevent collapse
+                          onClick={(e) => e.stopPropagation()} 
                         >
                           <span className="w-52">
                             {s.student_fname} {s.student_lname}
@@ -266,8 +256,8 @@ function Courses() {
                             value={s.grade === "NA" ? "" : s.grade}
                             onChange={(e) => {
                               e.stopPropagation();
-                              s.grade = e.target.value.toUpperCase(); // local only
-                              setCourseSections({ ...courseSections }); // force re-render
+                              s.grade = e.target.value.toUpperCase(); 
+                              setCourseSections({ ...courseSections }); 
                             }}
                           />
 

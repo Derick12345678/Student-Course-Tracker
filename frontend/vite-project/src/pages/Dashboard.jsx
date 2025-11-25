@@ -59,12 +59,10 @@ function Dashboard() {
               </AccordionTrigger>
 
               <AccordionContent>
-                {/* No sections loaded yet */}
                 {!sections[course.id] && (
                   <p className="text-sm text-gray-500">Loading sections...</p>
                 )}
 
-                {/* Sections + Students */}
                 {sections[course.id]?.map((section) => (
                   <div key={section.id} className="border p-3 my-2 rounded-md">
                     <p className="font-medium">

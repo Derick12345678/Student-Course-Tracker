@@ -10,12 +10,9 @@ function Students() {
   const [sortKey, setSortKey] = useState("fname");
   const [expanded, setExpanded] = useState(null);
   const [studentClasses, setStudentClasses] = useState({});
-
-  // NEW – Add Student Modal State
   const [addOpen, setAddOpen] = useState(false);     
   const [newFname, setNewFname] = useState("");     
   const [newLname, setNewLname] = useState("");        
-
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [courses, setCourses] = useState([]);
   const [sections, setSections] = useState([]);
