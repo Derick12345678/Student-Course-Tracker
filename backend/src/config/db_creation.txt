@@ -1,0 +1,42 @@
+CREATE DATABASE student_course_tracker;
+
+USE student_course_tracker;
+
+CREATE TABLE teachers(
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  fname VARCHAR(20) NOT NULL,
+  lname VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE students(
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  fname VARCHAR(20) NOT NULL,
+  lname VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE courses(
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  cname VARCHAR(10) UNIQUE NOT NULL,
+  title VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE course_sections (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  course_id INT NOT NULL,
+  teacher_id INT NOT NULL,
+  section_code VARCHAR(20),
+
+  FOREIGN KEY (course_id) REFERENCES courses(id),
+  FOREIGN KEY (teacher_id) REFERENCES teachers(id)
+);
+
+CREATE TABLE grades (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  section_id INT NOT NULL,
+  grade CHAR(2),
+
+  FOREIGN KEY (student_id) REFERENCES students(id),
+  FOREIGN KEY (section_id) REFERENCES course_sections(id)
+);
+
